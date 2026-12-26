@@ -1,1 +1,53 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDFToolKit</title><link rel="stylesheet" href="style.css"></head><body><main><header><h1>PDFToolKit</h1><p>Merge PDF files, extract selected pages and try lossless structural size reduction.</p></header><section class="panel"><label for="mode">Operation</label><select id="mode"><option value="merge">Merge PDFs in selected order</option><option value="extract">Extract pages (split)</option><option value="optimize">Optimize PDF size</option></select><label for="file">Select PDF documents (up to 50 MB total)</label><input type="file" id="file" accept="application/pdf,.pdf" multiple><div id="rangeWrap" hidden><label for="range">Page numbers or ranges</label><input id="range" placeholder="1-3,5"></div><div class="actions"><button id="run">Process PDF</button><button id="save" class="secondary" disabled>Download PDF</button></div><div id="result" class="metric"></div><p id="status" role="status" aria-live="polite"></p></section><footer>Files are processed in the browser. The PDF library loads from a pinned CDN. Editing can remove interactive features or invalidate signatures; do not use on signed or protected files. Optimization does not reduce image resolution and may not shrink a file.</footer></main><script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="core.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Merge PDF documents, extract selected pages and optimize PDF size for free. No account required. Your PDF files are processed locally in your browser.">
+<title>PDFToolKit — Free online PDF tools</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="nav"><a class="brand" href="./" aria-label="PDFToolKit home"><span class="brand-icon" aria-hidden="true">PDF</span>PDFToolKit</a><a class="repo" href="https://github.com/mehul25641-ctrl/PDFToolKit">GitHub ↗</a></div></header>
+<main>
+<section class="hero"><p class="eyebrow">FREE · OPEN SOURCE</p><h1>Your everyday<br> <span>PDF toolbox.</span></h1><p>Merge documents, extract pages, or optimize a PDF — right in your browser. No account needed.</p><p class="gu" lang="gu">PDF ભેગા કરો, પાનાં અલગ કરો અને ફાઇલનું કદ ઘટાડવાનો પ્રયાસ કરો.</p></section>
+<section class="workspace" aria-label="PDF workspace">
+<div class="tool-panel">
+<h2>Choose a PDF tool</h2>
+<div class="tools" role="group" aria-label="PDF operation">
+<button type="button" class="tool" data-mode="merge" aria-pressed="true"><span class="symbol" aria-hidden="true">＋</span><strong>Merge PDF</strong><small>Combine multiple files</small></button>
+<button type="button" class="tool" data-mode="extract" aria-pressed="false"><span class="symbol" aria-hidden="true">↗</span><strong>Extract pages</strong><small>Keep selected pages</small></button>
+<button type="button" class="tool" data-mode="optimize" aria-pressed="false"><span class="symbol" aria-hidden="true">↘</span><strong>Optimize PDF</strong><small>Try to reduce size</small></button>
+</div>
+<label class="sr-only" for="mode">Operation</label><select id="mode" class="sr-only" tabindex="-1"><option value="merge">Merge PDFs in selected order</option><option value="extract">Extract pages (split)</option><option value="optimize">Optimize PDF size</option></select>
+<div class="upload">
+<div class="upload-mark" aria-hidden="true">↑</div>
+<label for="file" id="fileLabel">Choose PDF files</label>
+<p id="fileHelp">Select PDFs in the order you want to combine them.</p>
+<input type="file" id="file" accept="application/pdf,.pdf" multiple aria-describedby="fileHelp limit">
+<p class="limit" id="limit">Maximum 50 MB total · PDF files only</p>
+</div>
+<div id="rangeWrap" hidden><label for="range">Page numbers or ranges</label><input id="range" placeholder="1-3,5" aria-describedby="rangeHelp"><p id="rangeHelp" class="limit">Example: 1-3,5 keeps pages 1, 2, 3 and 5.</p></div>
+<div class="actions"><button id="run" class="primary">Process PDF</button><button id="save" class="secondary" disabled>Download PDF ↓</button></div>
+<div id="result" class="metric"></div><p id="status" role="status" aria-live="polite"></p>
+</div>
+<aside>
+<div class="guide"><h2>How it works</h2><ol><li><span>1</span><div><strong>Choose your tool</strong><p>Merge, extract, or optimize.</p></div></li><li><span>2</span><div><strong>Select your PDF</strong><p>Pick documents from your device.</p></div></li><li><span>3</span><div><strong>Process &amp; download</strong><p>Save the resulting PDF.</p></div></li></ol></div>
+<div class="privacy"><strong>Your files stay on your device.</strong><p>PDF bytes are processed locally; the PDF library loads from a CDN. No document upload to our server.</p></div>
+</aside>
+</section>
+<p class="notice"><strong>Important:</strong> Optimization does not reduce image resolution and may not shrink every PDF. Avoid signed or password-protected documents; editing can remove interactive features or invalidate signatures.</p>
+</main>
+<footer><span>PDFToolKit · Made by Mehul Surti</span><a href="https://github.com/mehul25641-ctrl/PDFToolKit">View source on GitHub ↗</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="core.js"></script><script src="app.js"></script>
+<script>
+const modePicker=document.getElementById('mode'), toolButtons=[...document.querySelectorAll('.tool')];
+const descriptions={merge:['Choose PDF files','Select PDFs in the order you want to combine them.'],extract:['Choose one PDF','Select a PDF and enter the pages you want to keep.'],optimize:['Choose one PDF','Try lossless structural size reduction.']};
+toolButtons.forEach(button=>button.addEventListener('click',()=>{
+ if(modePicker.disabled)return;
+ if(modePicker.value!==button.dataset.mode){document.getElementById('file').value='';modePicker.value=button.dataset.mode;modePicker.dispatchEvent(new Event('change'));}
+ toolButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ const [label,help]=descriptions[button.dataset.mode];document.getElementById('fileLabel').textContent=label;document.getElementById('fileHelp').textContent=help;
+}));
+</script>
+</body></html>
