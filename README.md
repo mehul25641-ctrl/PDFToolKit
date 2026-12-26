@@ -1,4 +1,6 @@
 # PDFToolKit
+**[Open the free website](https://mehul25641-ctrl.github.io/PDFToolKit/)** — no account or installation required.
+
 Browser-based PDF merge, selected-page extraction and lossless structural optimization. Download the source ZIP, extract it and open index.html; a connection is needed to load pdf-lib 1.17.1 from jsDelivr. Document bytes are processed by the browser, not sent to an application server.
 
 ## Limits
